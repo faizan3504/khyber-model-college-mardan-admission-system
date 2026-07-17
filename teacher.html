@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Faculty</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+    }
+
+    .section {
+      padding: 50px 20px;
+      text-align: center;
+    }
+
+    .section-head h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow {
+      color: #777;
+      font-size: 14px;
+    }
+
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr); /* FIXED: 5 per row */
+      gap: 25px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .faculty-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .faculty-card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+
+    .faculty-photo img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    h4 {
+      margin: 10px 0 5px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    .featured {
+      border: 2px solid gold;
+    }
+
+    img {
+      max-width:100%;
+      height:auto;
+    }
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .faculty-grid{
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width:700px){
+      .section{padding:35px 15px;}
+      .section-head h2{font-size:26px;}
+      .faculty-grid{
+        grid-template-columns: repeat(2, 1fr);
+        gap:18px;
+      }
+    }
+
+    @media (max-width:480px){
+      .section-head h2{font-size:22px;}
+      .faculty-photo img{height:180px;}
+      .faculty-grid{
+        grid-template-columns:1fr;
+        gap:14px;
+      }
+      .faculty-card{padding:10px;}
+    }
+  </style>
+</head>
+
+<body>
+
+<section class="section">
+  <div class="section-head">
+    <p class="eyebrow">Our Faculty</p>
+    <h2>Meet the Teachers</h2>
+  </div>
+
+  <div class="faculty-grid">
+
+    <div class="faculty-card featured">
+      <div class="faculty-photo">
+        <img src="assets/principal.png">
+      </div>
+      <h4>Muhammad Salih</h4>
+      <p>Principal — M.Sc, M.Ed</p>
+    </div>
+
+    <div class="faculty-card">
+      <div class="faculty-photo">
+        <img src="assets/saeed.png">
+      </div>
+      <h4>Saeed ur Rahman</h4>
+      <p>Chemistry Lecturer — M.Phil</p>
+    </div>
+
+    <div class="faculty-card">
+      <div class="faculty-photo">
+        <img src="assets/iltaf.png">
+      </div>
+      <h4>Muhammad Iltaf</h4>
+      <p>Biology Lecturer — M.Phil</p>
+    </div>
+
+    <div class="faculty-card">
+      <div class="faculty-photo">
+        <img src="assets/asif.png">
+      </div>
+      <h4>Asif Zaman</h4>
+      <p>Physics Lecturer — PhD</p>
+    </div>
+
+    <div class="faculty-card">
+      <div class="faculty-photo">
+        <img src="assets/hammad husain.jpeg">
+      </div>
+      <h4>Hammad Husain</h4>
+      <p>Computer Science — BS</p>
+    </div>
+
+    <div class="faculty-card">
+      <div class="faculty-photo">
+        <img src="assets/mansoor khan.jpeg">
+      </div>
+      <h4>Mansoor Khan</h4>
+      <p>Urdu — M.Phil</p>
+    </div>
+
+    <div class="faculty-card">
+      <div class="faculty-photo">
+        <img src="assets/maulana hafiz kamran.jpeg">
+      </div>
+      <h4>Maulana Hafiz Kamran</h4>
+      <p>Arabic, Islamic — MA</p>
+    </div>
+
+    <div class="faculty-card">
+      <div class="faculty-photo">
+        <img src="assets/zakir ullah.jpeg">
+      </div>
+      <h4>Zakir Ullah</h4>
+      <p>Islamic Studies & Arabic — MA</p>
+    </div>
+
+    <!-- NEW TEACHER 1 -->
+    <div class="faculty-card">
+      <div class="faculty-photo">
+        <img src="assets/zia.jpeg">
+      </div>
+      <h4>Zia</h4>
+      <p>English - M.A </p>
+    </div>
+
+    <!-- NEW TEACHER 2 -->
+    <div class="faculty-card">
+      <div class="faculty-photo">
+        <img src="assets/Shahi.jpeg">
+      </div>
+      <h4>Shahi</h4>
+      <p>Mathematics — BS</p>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>

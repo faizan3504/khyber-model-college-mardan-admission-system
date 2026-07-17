@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KMC Admissions 2026</title>
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: #0d1b2a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 28px;
+}
+
+.header p {
+  opacity: 0.8;
+  font-size: 14px;
+}
+
+/* ===== FORM CONTAINER ===== */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ===== TITLE ===== */
+.form-head {
+  margin-bottom: 25px;
+}
+
+.form-head h2 {
+  font-size: 24px;
+  color: #0d1b2a;
+}
+
+.form-head p {
+  color: #555;
+  font-size: 14px;
+}
+
+/* ===== FORM ===== */
+.form-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+input, select {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+input:focus, select:focus {
+  border-color: #0077ff;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0,119,255,0.1);
+}
+
+/* ===== FILE INPUT ===== */
+input[type="file"] {
+  padding: 8px;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+  width: 100%;
+  padding: 14px;
+  background: #0077ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #005fd1;
+}
+
+/* ===== MESSAGE ===== */
+.form-note {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ===== SUCCESS ===== */
+.success {
+  color: green;
+}
+
+.error {
+  color: red;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 768px) {
+  .form-row {
+    flex-direction: column;
+  }
+}
+
+@media(max-width: 700px){
+  .container{margin:24px auto;padding:22px 20px;}
+  .header{padding:16px;}
+  .header h1{font-size:22px;}
+  .form-head h2{font-size:20px;}
+}
+
+@media(max-width: 420px){
+  .container{margin:16px auto;padding:16px 14px;border-radius:8px;}
+  .header h1{font-size:19px;}
+  input, select{padding:10px;font-size:13px;}
+  .btn{padding:12px;font-size:15px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+  <h1>KMC College Admissions</h1>
+  <p>Session 2026 Registration Portal</p>
+</div>
+
+<!-- ===== FORM ===== -->
+<div class="container">
+  
+  <div class="form-head">
+    <h2>Admission Application Form</h2>
+    <p>Please fill out all required fields carefully. Incomplete applications will not be considered.</p>
+  </div>
+
+  <form id="admissionForm">
+
+    <div class="form-row">
+      <div class="field">
+        <label>Student Full Name</label>
+        <input type="text" id="fname" required>
+      </div>
+      <div class="field">
+        <label>Father's Name</label>
+        <input type="text" id="father" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>B-Form / CNIC No.</label>
+        <input type="text" id="cnic" placeholder="XXXXX-XXXXXXX-X" required>
+      </div>
+      <div class="field">
+        <label>Date of Birth</label>
+        <input type="date" id="dob" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Preferred Stream</label>
+        <select id="stream" required>
+          <option value="">Select stream</option>
+          <option>Pre-Medical</option>
+          <option>Pre-Engineering</option>
+          <option>ICS</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Matric / O-Level Marks (%)</label>
+        <input type="number" id="marks" placeholder="e.g. 85" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="field">
+        <label>Phone / WhatsApp</label>
+        <input type="tel" id="phone" placeholder="03XX-XXXXXXX" required>
+      </div>
+      <div class="field">
+        <label>Email (Optional)</label>
+        <input type="email" id="email">
+      </div>
+    </div>
+
+    <div class="field" style="margin-bottom:20px;">
+      <label>Upload Documents</label>
+      <input type="file" id="docs" multiple>
+    </div>
+
+    <button type="submit" class="btn">Submit Application</button>
+
+    <p class="form-note" id="formNote"></p>
+
+  </form>
+</div>
+
+<!-- ===== JS ===== -->
+<script>
+document.getElementById("admissionForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const note = document.getElementById("formNote");
+
+  // Basic validation check
+  let name = document.getElementById("fname").value.trim();
+  let cnic = document.getElementById("cnic").value.trim();
+
+  if(name.length < 3){
+    note.textContent = "Please enter a valid name.";
+    note.className = "form-note error";
+    return;
+  }
+
+  if(!cnic.includes("-")){
+    note.textContent = "CNIC format is invalid.";
+    note.className = "form-note error";
+    return;
+  }
+
+  // Success
+  note.textContent = "Application submitted successfully (Demo).";
+  note.className = "form-note success";
+
+  // Reset form
+  document.getElementById("admissionForm").reset();
+});
+</script>
+
+</body>
+</html>

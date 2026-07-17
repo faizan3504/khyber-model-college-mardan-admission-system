@@ -1,0 +1,9 @@
+# Block direct access to uploaded files — they may only be served
+# through admin/download.php, which checks the admin session first.
+Require all denied
+
+# Extra safety: never execute PHP inside this folder even if the above
+# directive is ever removed or unsupported by the host.
+<FilesMatch "\.(php|php\d|phtml|pl|py|cgi|asp|aspx)$">
+    Require all denied
+</FilesMatch>
